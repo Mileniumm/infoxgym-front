@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# In Fox Gym · Sitio web
 
-## Getting Started
+Sitio web de **In Fox Gym**, un gimnasio, con una página pública para los socios y un panel de administración para gestionar los horarios de las clases.
 
-First, run the development server:
+La API está en [infoxgym-back](https://github.com/Mileniumm/infoxgym-back).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Qué tiene
+
+### Página pública
+
+- Portada con la propuesta del gimnasio y el llamado a inscribirse.
+- Servicios: progresión, ejercicios, nutrición y cuidado.
+- Horarios de las clases, que se cargan desde la API.
+- Equipo de profes.
+- Planes y precios: pase diario, pase libre y trimestral.
+- Instalaciones y pie de página con la ubicación.
+- Diseño responsive, con menú lateral en celulares.
+
+### Panel de administración (`/admin`)
+
+- Menú lateral para moverse entre secciones.
+- **Horarios:** se elige un día y se pueden agregar, editar y eliminar clases. Los cambios se guardan en la base a través de la API.
+- En desarrollo: tarifas y galería.
+
+## Tecnologías
+
+- [Next.js](https://nextjs.org/) 16 con App Router
+- React 19 y TypeScript
+- Tailwind CSS 4
+- Componentes de [shadcn/ui](https://ui.shadcn.com/) (sobre Radix UI), carrusel con Embla e íconos de Lucide
+
+## Estructura
+
+```
+app/
+├── page.tsx                 página pública
+└── admin/                   panel de administración
+    └── horarios/            ABM de horarios
+components/
+├── home/                    secciones de la página pública
+├── layout/                  navbar y footer
+├── admin/                   menú lateral del panel
+└── ui/                      componentes de shadcn/ui
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Cómo correrlo
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Se abre en `http://localhost:3000`. Para que se vean los horarios y funcione el panel, la API tiene que estar corriendo en `http://localhost:3001` (ver [infoxgym-back](https://github.com/Mileniumm/infoxgym-back)).
