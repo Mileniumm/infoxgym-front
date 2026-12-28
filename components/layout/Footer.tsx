@@ -24,10 +24,10 @@ export default function Footer() {
                             Enlaces
                         </h3>
                         <ul className="space-y-4 text-sm">
-                            <li><a href="#about" className="hover:text-primary transition-colors">Sobre Nosotros</a></li>
+                            <li><a href="#team" className="hover:text-primary transition-colors">Sobre Nosotros</a></li>
                             <li><a href="#services" className="hover:text-primary transition-colors">Servicios</a></li>
                             <li><a href="#schedules" className="hover:text-primary transition-colors">Horarios</a></li>
-                            <li><a href="#sales" className="hover:text-primary transition-colors">Tarifas</a></li>
+                            <li><a href="#pricing" className="hover:text-primary transition-colors">Tarifas</a></li>
                         </ul>
                     </div>
                     <div className="hidden md:flex text-left flex-col items-start">
