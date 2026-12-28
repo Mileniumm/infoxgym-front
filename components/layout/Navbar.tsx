@@ -1,3 +1,4 @@
+"use client";
 import { Button } from "@/components/ui/button";
 import { MapPin, Phone, Menu } from "lucide-react";
 import {
@@ -32,7 +33,7 @@ export default function Navbar() {
                         <span className="text-primary">FOX</span>
                     </div>
                     <div className="hidden md:flex items-center gap-8 text-xs font-bold tracking-widest text-white">
-                        <a href="#about" className="hover:text-primary transition-colors">Sobre Nosotros</a>
+                        <a href="#team" className="hover:text-primary transition-colors">Sobre Nosotros</a>
                         <a href="#services" className="hover:text-primary transition-colors">Servicios</a>
                         <a href="#schedules" className="hover:text-primary transition-colors">Horarios</a>
                         <a href="#pricing" className="hover:text-primary transition-colors">Tarifas</a>
@@ -46,7 +47,7 @@ export default function Navbar() {
                         <div className="md:hidden">
                             <Sheet>
                                 <SheetTrigger asChild>
-                                    <Button variant="ghost" size="icon" className="text-white hover:bg-neutral-800">
+                                    <Button variant="ghost" size="icon" aria-label="Abrir menú" className="text-white hover:bg-neutral-800">
                                         <Menu size={28} />
                                     </Button>
                                 </SheetTrigger>
@@ -54,7 +55,7 @@ export default function Navbar() {
                                 <SheetContent side="right" className="bg-neutral-950 border-l border-zinc-800 w-[300px] sm:w-[400px]">
                                     <SheetTitle className="sr-only">Menú de navegación</SheetTitle>
                                     <div className="flex flex-col gap-8 mt-16 items-center">
-                                        <a href="#about" className="text-white font-bold text-lg tracking-widest hover:text-primary transition-colors">
+                                        <a href="#team" className="text-white font-bold text-lg tracking-widest hover:text-primary transition-colors">
                                             Sobre Nosotros
                                         </a>
                                         <a href="#services" className="text-white font-bold text-lg tracking-widest hover:text-primary transition-colors">

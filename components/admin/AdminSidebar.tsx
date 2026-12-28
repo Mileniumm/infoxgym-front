@@ -1,39 +1,44 @@
 import Link from "next/link";
-import { LayoutDashboard, CalendarDays, Wallet, Image as ImageIcon, ChevronLeft } from "lucide-react";
+import { CalendarDays, Image as ImageIcon, Wallet } from "lucide-react";
+import LogoutButton from "@/components/admin/LogoutButton";
+
+/** Las secciones que todavía no existen. */
+const PROXIMAMENTE = [
+    { label: "Tarifas", icon: Wallet },
+    { label: "Galería", icon: ImageIcon },
+];
+
+const ITEM = "flex items-center gap-4 px-4 py-3 rounded-lg text-sm font-medium";
 
 export default function AdminSidebar() {
     return (
-        <aside className="w-64 bg-[#111111] border-r border-zinc-900 flex flex-col justify-between">
+        <aside className="hidden md:flex w-64 bg-[#111111] border-r border-zinc-900 flex-col justify-between">
             <div>
                 <div className="p-8 pb-12">
                     <span className="text-white text-3xl font-black tracking-tighter">IN</span>
                     <span className="text-primary text-3xl font-black tracking-tighter">FOX</span>
                 </div>
                 <nav className="space-y-2 px-4">
-                    <Link href="/admin/dashboard" className="flex items-center gap-4 px-4 py-3 rounded-lg transition-colors hover:text-primary hover:bg-zinc-900">
-                        <LayoutDashboard size={20} />
-                        <span className="font-medium text-sm">Dashboard</span>
-                    </Link>
-                    <Link href="/admin/horarios" className="flex items-center gap-4 px-4 py-3 rounded-lg transition-colors hover:text-primary hover:bg-zinc-900">
+                    <Link
+                        href="/admin/horarios"
+                        aria-current="page"
+                        className={`${ITEM} text-primary bg-zinc-900 transition-colors`}
+                    >
                         <CalendarDays size={20} />
-                        <span className="font-medium text-sm">Horarios</span>
+                        Horarios
                     </Link>
-                    <Link href="/admin/tarifas" className="flex items-center gap-4 px-4 py-3 rounded-lg transition-colors hover:text-primary hover:bg-zinc-900">
-                        <Wallet size={20} />
-                        <span className="font-medium text-sm">Tarifas</span>
-                    </Link>
-                    <Link href="/admin/galeria" className="flex items-center gap-4 px-4 py-3 rounded-lg transition-colors hover:text-primary hover:bg-zinc-900">
-                        <ImageIcon size={20} />
-                        <span className="font-medium text-sm">Galeria</span>
-                    </Link>
+                    {PROXIMAMENTE.map(({ label, icon: Icon }) => (
+                        <span key={label} className={`${ITEM} text-zinc-500`}>
+                            <Icon size={20} />
+                            {label}
+                            <span className="ml-auto text-xs">Próximamente</span>
+                        </span>
+                    ))}
                 </nav>
             </div>
 
             <div className="p-4 border-t border-zinc-900">
-                <Link href="/admin" className="flex items-center gap-4 text-zinc-400 hover:text-white hover:bg-zinc-800/50 px-4 py-3 rounded-lg transition-all">
-                    <ChevronLeft size={20} />
-                    <span className="font-medium text-sm">Salir</span>
-                </Link>
+                <LogoutButton className="w-full" />
             </div>
         </aside>
     );
